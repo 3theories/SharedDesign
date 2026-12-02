@@ -240,13 +240,13 @@ import SwiftUI
                         .font(.footnote.weight(.semibold))
                     }
                 }
-                .foregroundStyle(self.theme.colors.info)
+                .foregroundStyle(self.theme.colors.textInverse)
                 .padding(.horizontal, self.theme.spacing.md)
                 .padding(.vertical, self.theme.spacing.xs - 2)
+                .background(self.theme.colors.textPrimary, in: Capsule())
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.tint(self.theme.colors.info.opacity(0.15)).interactive(), in: Capsule())
             .accessibilityLabel(String(
                 localized: "weekNav.accessibility.returnToCurrent",
                 defaultValue: "Return to current week",
