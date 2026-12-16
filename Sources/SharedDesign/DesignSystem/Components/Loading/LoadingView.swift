@@ -82,7 +82,7 @@ public struct LoadingView: View {
         let loaderTint = self.tint ?? self.theme.colors.primary
 
         VStack(spacing: self.theme.spacing.md) {
-            switch self.style {
+            switch self.reduceMotion && self.style != .linear ? .circular : self.style {
             case .circular:
                 self.circularLoader(tint: loaderTint)
             case .linear:
@@ -121,6 +121,7 @@ public struct LoadingView: View {
     // MARK: Private
 
     @Environment(\.theme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isAnimating = false
 
     private let message: String?
@@ -142,7 +143,7 @@ private struct CircularLoaderView: View {
     let tint: Color
 
     var body: some View {
-        TimelineView(.animation) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
             let rotation = self.calculateRotation(for: timeline.date)
 
             ZStack {

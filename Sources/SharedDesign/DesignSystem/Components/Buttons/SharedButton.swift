@@ -116,21 +116,12 @@ public struct SharedButton: View {
             }
             .foregroundColor(self.effectiveForegroundColor)
             .frame(maxWidth: self.isFullWidth ? .infinity : nil)
-            .frame(height: self.height)
+            .frame(minHeight: self.height)
         }
+        .buttonStyle(PressScaleButtonStyle(scale: self.reduceMotion ? 1.0 : self.pressedScale))
         .disabled(!self.isEnabled || self.effectiveLoading || self.isSuccessState || self.isFailureState)
-        .scaleEffect(self.isPressed ? self.pressedScale : 1.0)
         .offset(x: self.shakeOffset)
-        .animation(.spring(response: 0.25, dampingFraction: 0.6), value: self.isPressed)
         .animation(.spring(response: 0.3, dampingFraction: 0.3), value: self.shakeOffset)
-        .onLongPressGesture(
-            minimumDuration: 0,
-            maximumDistance: .infinity,
-            pressing: { pressing in
-                self.isPressed = pressing
-            },
-            perform: { }
-        )
         .onChange(of: self.buttonState) { _, newState in
             self.handleStateChange(newState)
         }
@@ -141,7 +132,7 @@ public struct SharedButton: View {
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.sharedButtonLoader) private var buttonLoader
-    @State private var isPressed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showSuccess = false
     @State private var showFailure = false
     @State private var shakeOffset: CGFloat = 0
@@ -479,6 +470,7 @@ public struct SharedButton: View {
     }
 
     private func triggerShakeAnimation() {
+        guard !self.reduceMotion else { return }
         withAnimation(.spring(response: 0.1, dampingFraction: 0.2)) {
             self.shakeOffset = 10
         }
@@ -497,6 +489,18 @@ public struct SharedButton: View {
                 self.shakeOffset = 0
             }
         }
+    }
+}
+
+// MARK: - PressScaleButtonStyle
+
+struct PressScaleButtonStyle: ButtonStyle {
+    let scale: CGFloat
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? self.scale : 1.0)
+            .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
     }
 }
 

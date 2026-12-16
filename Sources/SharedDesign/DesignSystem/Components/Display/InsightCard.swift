@@ -165,6 +165,7 @@ public struct InsightCard: View {
         )
         .hapticOnTap(self.enableProgressive ? .light : .selection)
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
         .accessibilityValue(self.enableProgressive ? (self.isExpanded ? "Expanded" : "Collapsed") : "")
         .accessibilityHint(self.enableProgressive ? "Double tap to toggle details" : "")
     }

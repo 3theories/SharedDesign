@@ -58,6 +58,7 @@ public struct ShimmerModifier: ViewModifier {
                                     )
                             )
                             .onAppear {
+                                guard !self.reduceMotion else { return }
                                 self.phase = 1.3
                             }
                     }
@@ -70,6 +71,7 @@ public struct ShimmerModifier: ViewModifier {
     // MARK: Private
 
     @State private var phase: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.theme) private var theme
 

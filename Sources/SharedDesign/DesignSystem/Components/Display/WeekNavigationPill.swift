@@ -79,6 +79,14 @@ import SwiftUI
                                 comment: "Week navigation pill accessibility hint for week picker"
                             ))
                             .accessibilityValue(self.weekRange)
+                            .accessibilityAddTraits(self.onLabelTap == nil ? [] : .isButton)
+                            .accessibilityAdjustableAction { direction in
+                                switch direction {
+                                case .increment where self.canNavigateNext: self.onNextTap()
+                                case .decrement where self.canNavigatePrevious: self.onPreviousTap()
+                                default: break
+                                }
+                            }
                             .accessibilityIdentifier(optional: self.weekLabelIdentifier)
 
                         if self.showReturnToCurrent {
@@ -108,6 +116,8 @@ import SwiftUI
         // MARK: Private
 
         @Environment(\.theme) private var theme
+
+        private var chevronSize: CGFloat { self.isCompact ? 28 : 34 }
 
         private var weekRange: String {
             let formatter = DateFormatter()
@@ -140,14 +150,14 @@ import SwiftUI
                             ? self.theme.colors.primary
                             : self.theme.colors.textDisabled
                     )
-                    .frame(width: self.isCompact ? 28 : 34, height: self.isCompact ? 28 : 34)
+                    .frame(width: self.chevronSize, height: self.chevronSize)
                     .contentShape(Circle())
-                    .accessibilityHidden(true)
                     .accessibilityHidden(true)
             }
             .buttonStyle(.plain)
             .disabled(!self.canNavigatePrevious)
             .glassEffect(.regular.tint(self.theme.colors.primary.opacity(0.15)).interactive(), in: Circle())
+            .minimumHitTarget(visualSize: self.chevronSize)
             .accessibilityLabel(String(
                 localized: "weekNav.accessibility.previousWeek",
                 defaultValue: "Previous week",
@@ -180,12 +190,13 @@ import SwiftUI
                 Image(systemName: "chevron.right")
                     .font(.system(size: self.isCompact ? 14 : 16, weight: .semibold))
                     .foregroundStyle(self.canNavigateNext ? self.theme.colors.primary : self.theme.colors.textDisabled)
-                    .frame(width: self.isCompact ? 28 : 34, height: self.isCompact ? 28 : 34)
+                    .frame(width: self.chevronSize, height: self.chevronSize)
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
             .disabled(!self.canNavigateNext)
             .glassEffect(.regular.tint(self.theme.colors.primary.opacity(0.15)).interactive(), in: Circle())
+            .minimumHitTarget(visualSize: self.chevronSize)
             .accessibilityLabel(String(
                 localized: "weekNav.accessibility.nextWeek",
                 defaultValue: "Next week",
@@ -257,6 +268,12 @@ import SwiftUI
     }
 
     private extension View {
+        // Grows the tappable area to 44pt without changing layout.
+        func minimumHitTarget(visualSize: CGFloat) -> some View {
+            let inset = max(0, (44 - visualSize) / 2)
+            return self.padding(inset).contentShape(Rectangle()).padding(-inset)
+        }
+
         @ViewBuilder
         func accessibilityIdentifier(optional identifier: String?) -> some View {
             if let identifier {
