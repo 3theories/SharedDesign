@@ -92,16 +92,7 @@ public struct AIFeatureButton: View {
             defaultValue: "AI Feature",
             bundle: .module
         ))
-        .scaleEffect(self.isPressed ? 0.95 : 1.0)
-        .animation(self.theme.animations.quick, value: self.isPressed)
-        .onLongPressGesture(
-            minimumDuration: 0,
-            maximumDistance: .infinity,
-            pressing: { pressing in
-                self.isPressed = pressing
-            },
-            perform: { }
-        )
+        .buttonStyle(PressScaleButtonStyle(scale: self.reduceMotion ? 1 : 0.95))
         #if !os(watchOS)
         .onHover { hovering in
             withAnimation(self.theme.animations.bounce) {
@@ -114,7 +105,7 @@ public struct AIFeatureButton: View {
     // MARK: Private
 
     @Environment(\.theme) private var theme
-    @State private var isPressed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var sparkleRotation = 0.0
 
     private let icon: String

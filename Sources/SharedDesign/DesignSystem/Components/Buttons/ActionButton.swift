@@ -141,7 +141,7 @@ public struct ActionButton: View {
                 }
             }
             .frame(maxWidth: self.isFullWidth ? .infinity : nil)
-            .frame(height: self.size.height)
+            .frame(minHeight: self.size.height)
             .padding(.horizontal, self.size.height / 2)
             .background(
                 RoundedRectangle(cornerRadius: self.size.cornerRadius)
@@ -155,21 +155,16 @@ public struct ActionButton: View {
             )
             .foregroundColor(self.style.foregroundColor(theme: self.theme))
             .opacity(self.isEnabled && !self.isLoading ? 1 : 0.6)
-            .scaleEffect(self.isPressed ? 0.97 : 1)
-            .animation(.easeInOut(duration: 0.1), value: self.isPressed)
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(PressScaleButtonStyle(scale: self.reduceMotion ? 1 : 0.97))
         .disabled(self.isLoading || !self.isEnabled)
-        .onLongPressGesture(minimumDuration: 0, maximumDistance: .infinity) { pressing in
-            self.isPressed = pressing
-        } perform: { }
     }
 
     // MARK: Private
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
-    @State private var isPressed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let title: String
     private let icon: String?
