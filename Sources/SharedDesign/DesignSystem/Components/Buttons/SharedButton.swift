@@ -117,6 +117,7 @@ public struct SharedButton: View {
             .foregroundColor(self.effectiveForegroundColor)
             .frame(maxWidth: self.isFullWidth ? .infinity : nil)
             .frame(minHeight: self.height)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .buttonStyle(PressScaleButtonStyle(scale: self.reduceMotion ? 1.0 : self.pressedScale))
         .disabled(!self.isEnabled || self.effectiveLoading || self.isSuccessState || self.isFailureState)
