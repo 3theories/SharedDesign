@@ -82,6 +82,7 @@ import SwiftUI
                         .focused(self.$isFocused)
                         .tint(self.theme.colors.primary)
                         .frame(minWidth: 80) // Larger touch target for better usability
+                        .accessibilityLabel(self.label ?? self.placeholder)
                         .accessibilityIdentifier(self.accessibilityIdentifier ?? "")
 
                     if let unit {
@@ -145,7 +146,7 @@ import SwiftUI
                     self.displayValue
                 },
                 set: { newValue in
-                    if let numericValue = Value(newValue) {
+                    if let numericValue = Self.parse(newValue, formatter: self.formatter) {
                         self.value = numericValue
                     } else if newValue.isEmpty, let zero = Value(exactly: 0) {
                         // Safely set to zero if the field is cleared and zero is valid for this type
@@ -154,6 +155,24 @@ import SwiftUI
                     // If empty and zero is not valid, keep the current value (better UX)
                 }
             )
+        }
+    }
+
+    extension NumericInputField {
+        static func parse(_ text: String, formatter: NumberFormatter?) -> Value? {
+            if let number = formatter?.number(from: text) {
+                return Value(number.stringValue)
+            }
+            return Value(text)
+        }
+
+        static func decimalFormatter() -> NumberFormatter {
+            let formatter = NumberFormatter()
+            formatter.numberStyle = .decimal
+            formatter.usesGroupingSeparator = false
+            formatter.maximumFractionDigits = 1
+            formatter.minimumFractionDigits = 0
+            return formatter
         }
     }
 
@@ -189,10 +208,7 @@ import SwiftUI
             unit: String? = nil,
             accessibilityIdentifier: String? = nil
         ) {
-            let formatter = NumberFormatter()
-            formatter.numberStyle = .decimal
-            formatter.maximumFractionDigits = 1
-            formatter.minimumFractionDigits = 0
+            let formatter = Self.decimalFormatter()
 
             self.init(
                 icon: icon,

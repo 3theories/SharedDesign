@@ -5782,13 +5782,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نص واضح"
+            "value" : "مسح النص"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Klarer Text"
+            "value" : "Text löschen"
           }
         },
         "en" : {
@@ -5800,31 +5800,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Texto claro"
+            "value" : "Borrar texto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Texte en clair"
+            "value" : "Effacer le texte"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "स्पष्ट पाठ"
+            "value" : "टेक्स्ट मिटाएँ"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Testo in chiaro"
+            "value" : "Cancella testo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "クリアテキスト"
+            "value" : "テキストを消去"
           }
         },
         "ko" : {
@@ -5836,7 +5836,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Texto claro"
+            "value" : "Limpar texto"
           }
         },
         "zh-Hans" : {
@@ -5924,13 +5924,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المنهارة"
+            "value" : "مطويّ"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zusammengeklappt"
+            "value" : "Eingeklappt"
           }
         },
         "en" : {
@@ -5942,49 +5942,49 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colapsado"
+            "value" : "Contraído"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effondré"
+            "value" : "Réduit"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ध्वस्त"
+            "value" : "बंद"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Crollato"
+            "value" : "Compresso"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "崩壊"
+            "value" : "折りたたみ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "접힌"
+            "value" : "접힘"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colapsado"
+            "value" : "Recolhido"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "倒塌"
+            "value" : "已收起"
           }
         }
       }
@@ -7695,13 +7695,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "انقر نقرتين لتبديل التفاصيل"
+            "value" : "اضغط مرتين لإظهار التفاصيل أو إخفائها"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Doppeltippen zum Umschalten der Details"
+            "value" : "Doppeltippen, um Details ein- oder auszublenden"
           }
         },
         "en" : {
@@ -7713,49 +7713,49 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pulsa dos veces para ver los detalles"
+            "value" : "Toca dos veces para mostrar u ocultar los detalles"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Double tapez pour basculer les détails"
+            "value" : "Touche deux fois pour afficher ou masquer les détails"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "विवरण दिखाने/छिपाने के लिए दो बार टैप करें"
+            "value" : "विवरण दिखाने या छिपाने के लिए दो बार टैप करें"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toccare due volte per visualizzare i dettagli"
+            "value" : "Tocca due volte per mostrare o nascondere i dettagli"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ダブルタップで詳細を切り替える"
+            "value" : "ダブルタップで詳細を表示/非表示"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "두 번 탭하여 세부 정보 전환"
+            "value" : "두 번 탭하여 세부 정보 보기/숨기기"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toque duas vezes para alternar os detalhes"
+            "value" : "Toque duas vezes para mostrar ou ocultar os detalhes"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "双击切换详细信息"
+            "value" : "双击显示或隐藏详细信息"
           }
         }
       }
@@ -9985,13 +9985,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "موسع"
+            "value" : "موسّع"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erweitert"
+            "value" : "Ausgeklappt"
           }
         },
         "en" : {
@@ -10003,19 +10003,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ampliado"
+            "value" : "Expandido"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Élargi"
+            "value" : "Développé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "विस्तारित"
+            "value" : "खुला हुआ"
           }
         },
         "it" : {
@@ -10027,13 +10027,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "拡大"
+            "value" : "展開"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "확장"
+            "value" : "펼쳐짐"
           }
         },
         "pt-BR" : {
@@ -10045,7 +10045,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已扩展"
+            "value" : "已展开"
           }
         }
       }
@@ -17606,78 +17606,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存食谱"
-          }
-        }
-      }
-    },
-    "search.results.count" : {
-      "comment" : "Search results count header with number and item name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld تم العثور على %2$@%3$@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ gefunden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld %2$@%3$@ found"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ encontrado"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ trouvé"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ पाया गया"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ trovato"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ が見つかりました。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ 발견됨"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ encontrado"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld %2$@%3$@ 已找到"
           }
         }
       }

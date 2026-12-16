@@ -27,6 +27,7 @@ public struct CachedAsyncImage<Placeholder: View>: View {
 
     public var body: some View {
         KFImage(self.url)
+            .retry(maxCount: 3, interval: .seconds(1))
             .fade(duration: 0.25)
             .placeholder { _ in
                 self.placeholder()
@@ -115,18 +116,22 @@ public struct CachedPhaseImage<Loading: View, Failure: View>: View {
     // MARK: Public
 
     public var body: some View {
-        if let url = self.url, !self.didFail {
-            KFImage(url)
-                .fade(duration: 0.25)
-                .onFailure { _ in self.didFail = true }
-                .placeholder { _ in
-                    self.loading()
-                }
-                .resizable()
-                .aspectRatio(contentMode: self.contentMode)
-        } else {
-            self.failure()
+        Group {
+            if let url = self.url, !self.didFail {
+                KFImage(url)
+                    .retry(maxCount: 3, interval: .seconds(1))
+                    .fade(duration: 0.25)
+                    .onFailure { _ in self.didFail = true }
+                    .placeholder { _ in
+                        self.loading()
+                    }
+                    .resizable()
+                    .aspectRatio(contentMode: self.contentMode)
+            } else {
+                self.failure()
+            }
         }
+        .onChange(of: self.url) { self.didFail = false }
     }
 
     // MARK: Private
