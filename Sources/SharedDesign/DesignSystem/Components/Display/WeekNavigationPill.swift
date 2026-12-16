@@ -115,13 +115,19 @@ import SwiftUI
 
         // MARK: Private
 
+        private static let dayFormatter: DateFormatter = {
+            let formatter = DateFormatter()
+            formatter.locale = .autoupdatingCurrent
+            formatter.setLocalizedDateFormatFromTemplate("MMMd")
+            return formatter
+        }()
+
         @Environment(\.theme) private var theme
 
         private var chevronSize: CGFloat { self.isCompact ? 28 : 34 }
 
         private var weekRange: String {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "MMM d"
+            let formatter = Self.dayFormatter
 
             guard let startDate = weekDates.first,
                   let endDate = weekDates.last else {

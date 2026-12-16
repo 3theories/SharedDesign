@@ -103,6 +103,7 @@ public struct NetworkStatusBanner: View {
                         // Reset states when appearing
                         self.isExpanded = true
                         self.dragOffset = 0
+                        AccessibilityNotification.Announcement(self.message).post()
 
                         if let delay = autoDismissDelay {
                             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
@@ -265,22 +266,18 @@ public struct NetworkStatusBannerModifier: ViewModifier {
     let autoDismissDelay: TimeInterval?
 
     public func body(content: Content) -> some View {
-        ZStack(alignment: .top) {
-            // Main content pushed down when banner is shown
-            content
-                .offset(y: self.isVisible ? 56 : 0)
-                .animation(.spring(response: 0.3, dampingFraction: 0.8), value: self.isVisible)
-
-            // Network status banner overlay
-            NetworkStatusBanner(
-                isVisible: self.isVisible,
-                message: self.message,
-                type: self.type,
-                onDismiss: self.onDismiss,
-                onRetry: self.onRetry,
-                autoDismissDelay: self.autoDismissDelay
-            )
-        }
+        content
+            .safeAreaInset(edge: .top, spacing: 0) {
+                NetworkStatusBanner(
+                    isVisible: self.isVisible,
+                    message: self.message,
+                    type: self.type,
+                    onDismiss: self.onDismiss,
+                    onRetry: self.onRetry,
+                    autoDismissDelay: self.autoDismissDelay
+                )
+            }
+            .animation(.spring(response: 0.3, dampingFraction: 0.8), value: self.isVisible)
     }
 }
 
