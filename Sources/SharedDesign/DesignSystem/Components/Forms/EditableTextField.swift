@@ -85,6 +85,7 @@ import SwiftUI
                         .multilineTextAlignment(self.multilineTextAlignment)
                         .focused(self.$isFocused)
                         .tint(self.theme.colors.primary)
+                        .accessibilityLabel(self.label ?? self.placeholder)
                         .accessibilityIdentifier(self.accessibilityIdentifier ?? "")
 
                     if self.isFocused && !self.text.isEmpty {
@@ -93,7 +94,7 @@ import SwiftUI
                                 .foregroundColor(self.theme.colors.textSecondary)
                                 .imageScale(.medium)
                         }
-                        .accessibilityLabel("Clear text")
+                        .accessibilityLabel(Text("Clear text", bundle: .module))
                         .transition(.scale.combined(with: .opacity))
                     }
                 }
