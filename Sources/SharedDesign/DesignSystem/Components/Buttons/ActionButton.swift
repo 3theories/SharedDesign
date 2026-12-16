@@ -142,6 +142,7 @@ public struct ActionButton: View {
             }
             .frame(maxWidth: self.isFullWidth ? .infinity : nil)
             .frame(minHeight: self.size.height)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, self.size.height / 2)
             .background(
                 RoundedRectangle(cornerRadius: self.size.cornerRadius)
