@@ -402,7 +402,7 @@ public struct SharedButton: View {
             case .primary:
                 self.buttonShape
                     .fill(
-                        self.theme.colors.primary
+                        self.theme.colors.primaryFill
                             .shadow(.inner(color: .white.opacity(0.25), radius: 4.1, x: 0, y: -1))
                             .shadow(.inner(color: .white.opacity(0.12), radius: 1.5, x: 0, y: 1))
                             .shadow(.inner(color: .white.opacity(0.12), radius: 0.25, x: 0, y: 0.5))

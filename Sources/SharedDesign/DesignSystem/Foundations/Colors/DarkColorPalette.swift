@@ -11,6 +11,7 @@ public struct DarkColorPalette: ColorTokens {
     // MARK: - Brand Colors (Niora Design System v3)
 
     public var primary: Color { ColorPalette.VitalOrange.shade400 }
+    public var primaryFill: Color { ColorPalette.Brand.primaryFill }
     public var secondary: Color { ColorPalette.SkyClarityBlue.shade500 }
     public var tertiary: Color { Color(hex: 0x26A69A) } // Bright Teal (visible on dark backgrounds)
 

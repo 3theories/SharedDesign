@@ -47,7 +47,7 @@ public struct ActionButton: View {
         func backgroundColor(theme: Theme) -> Color {
             switch self {
             case .primary:
-                theme.colors.primary
+                theme.colors.primaryFill
             case .secondary:
                 Color.clear
             case .success:

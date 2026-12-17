@@ -7,10 +7,16 @@ public protocol DesignTokens: Sendable { }
 
 // MARK: - ColorTokens
 
+extension ColorTokens {
+    public var primaryFill: Color { self.primary }
+}
+
 /// Color tokens protocol
 public protocol ColorTokens: DesignTokens {
     // Primary colors
     var primary: Color { get }
+    /// Fill behind white text. Must reach 4.5:1 against white.
+    var primaryFill: Color { get }
     var secondary: Color { get }
     var tertiary: Color { get }
 
