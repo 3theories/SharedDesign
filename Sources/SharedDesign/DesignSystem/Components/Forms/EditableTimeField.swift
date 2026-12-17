@@ -30,7 +30,7 @@ import SwiftUI
                         Text(label)
                             .font(self.theme.typography.subheadline)
                             .fontWeight(.medium)
-                            .foregroundColor(self.theme.colors.textPrimary)
+                            .foregroundStyle(self.theme.colors.textPrimary)
                     }
                     .padding(.horizontal, self.theme.spacing.xs)
                 }

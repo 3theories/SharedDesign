@@ -114,11 +114,11 @@ import SwiftUI
                             .frame(width: 20, height: 20)
                     }
                 }
-                .foregroundColor(self.type.color(self.theme))
+                .foregroundStyle(self.type.color(self.theme))
 
                 Text(self.message)
                     .font(self.theme.typography.body)
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
 
@@ -132,7 +132,7 @@ import SwiftUI
                             action.action()
                         }
                         .font(self.theme.typography.caption1)
-                        .foregroundColor(self.type.color(self.theme))
+                        .foregroundStyle(self.type.color(self.theme))
                         .padding(.horizontal, self.theme.spacing.xs)
                         .padding(.vertical, self.theme.spacing.xxs)
                     }
@@ -146,7 +146,7 @@ import SwiftUI
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                                 .frame(width: 12, height: 12)
-                                .foregroundColor(self.theme.colors.textSecondary)
+                                .foregroundStyle(self.theme.colors.textSecondary)
                         }
                         .padding(.horizontal, self.theme.spacing.xs)
                         .padding(.vertical, self.theme.spacing.xxs)

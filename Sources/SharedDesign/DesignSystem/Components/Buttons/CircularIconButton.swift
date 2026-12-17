@@ -64,7 +64,7 @@ public struct CircularIconButton: View {
                             .frame(width: self.size.iconSize, height: self.size.iconSize)
                     }
                 }
-                .foregroundColor(self.isEnabled ? self.color : self.theme.colors.textDisabled)
+                .foregroundStyle(self.isEnabled ? self.color : self.theme.colors.textDisabled)
             }
         }
         .buttonStyle(PlainButtonStyle())

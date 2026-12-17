@@ -124,7 +124,7 @@ public struct TrendIndicator: View {
         HStack(spacing: 4) {
             Image(systemName: "minus")
                 .font(self.size.iconFont)
-                .foregroundColor(self.theme.colors.textTertiary)
+                .foregroundStyle(self.theme.colors.textTertiary)
                 .accessibilityHidden(true)
 
             Text(String(
@@ -134,21 +134,21 @@ public struct TrendIndicator: View {
                 comment: "Trend indicator label when there is no change"
             ))
             .font(self.size.textFont)
-            .foregroundColor(self.theme.colors.textTertiary)
+            .foregroundStyle(self.theme.colors.textTertiary)
         }
     }
 
     private var trendIcon: some View {
         Image(systemName: self.isPositive ? "arrow.up" : "arrow.down")
             .font(self.size.iconFont)
-            .foregroundColor(self.isPositive ? .green : .red)
+            .foregroundStyle(self.isPositive ? .green : .red)
             .accessibilityHidden(true)
     }
 
     private var trendText: some View {
         Text(self.format.formatChange(abs(self.change), abs(self.percentChange)))
             .font(self.size.textFont)
-            .foregroundColor(self.isPositive ? .green : .red)
+            .foregroundStyle(self.isPositive ? .green : .red)
     }
 }
 

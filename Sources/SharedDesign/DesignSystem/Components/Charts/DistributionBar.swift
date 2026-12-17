@@ -109,20 +109,20 @@ public struct DistributionBar: View {
                     // Label
                     Text(segment.label!)
                         .font(self.theme.typography.caption1)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
 
                     Spacer()
 
                     // Value
                     Text(self.formatValue(segment.value))
                         .font(self.theme.typography.caption1)
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
 
                     // Percentage
                     if self.totalValue > 0 {
                         Text(verbatim: "(\(Int((segment.value / self.totalValue) * 100))%)")
                             .font(self.theme.typography.caption2)
-                            .foregroundColor(self.theme.colors.textTertiary)
+                            .foregroundStyle(self.theme.colors.textTertiary)
                     }
                 }
             }

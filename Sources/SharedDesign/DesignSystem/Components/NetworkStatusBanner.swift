@@ -165,7 +165,7 @@ public struct NetworkStatusBanner: View {
             // Icon with subtle animation
             Image(systemName: self.type.icon)
                 .font(.system(size: 20, weight: .semibold))
-                .foregroundColor(self.type == .connected ? .white : Color.black.opacity(0.8))
+                .foregroundStyle(self.type == .connected ? .white : Color.black.opacity(0.8))
                 .frame(width: 28, height: 28)
                 .rotationEffect(self.type == .reconnecting ? .degrees(360) : .zero)
                 .animation(
@@ -179,7 +179,7 @@ public struct NetworkStatusBanner: View {
             // Message
             Text(self.message)
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundColor(self.type == .connected ? .white : Color.black.opacity(0.85))
+                .foregroundStyle(self.type == .connected ? .white : Color.black.opacity(0.85))
                 .lineLimit(1)
 
             Spacer(minLength: self.theme.spacing.xs)
@@ -196,7 +196,7 @@ public struct NetworkStatusBanner: View {
                             comment: "Network status banner retry button"
                         ))
                         .font(.system(size: 14, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .padding(.horizontal, self.theme.spacing.md)
                         .padding(.vertical, self.theme.spacing.xs)
                         .background(
@@ -217,7 +217,7 @@ public struct NetworkStatusBanner: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 18, weight: .semibold))
-                            .foregroundColor(self.type == .connected ? .white.opacity(0.9) : Color.black.opacity(0.6))
+                            .foregroundStyle(self.type == .connected ? .white.opacity(0.9) : Color.black.opacity(0.6))
                             .frame(width: 28, height: 28)
                             .background(
                                 Circle()

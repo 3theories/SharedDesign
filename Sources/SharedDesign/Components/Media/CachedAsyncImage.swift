@@ -12,14 +12,17 @@ public struct CachedAsyncImage<Placeholder: View>: View {
     /// - Parameters:
     ///   - url: The URL of the image to load. If nil, shows placeholder.
     ///   - contentMode: How the image should be scaled. Defaults to `.fill`.
+    ///   - targetSize: The displayed size in points. When set, the image is decoded at that size instead of full resolution.
     ///   - placeholder: A view builder for the placeholder shown while loading or on error.
     public init(
         url: URL?,
         contentMode: SwiftUI.ContentMode = .fill,
+        targetSize: CGSize? = nil,
         @ViewBuilder placeholder: @escaping () -> Placeholder
     ) {
         self.url = url
         self.contentMode = contentMode
+        self.targetSize = targetSize
         self.placeholder = placeholder
     }
 
@@ -27,6 +30,7 @@ public struct CachedAsyncImage<Placeholder: View>: View {
 
     public var body: some View {
         KFImage(self.url)
+            .downsampled(to: self.targetSize, contentMode: self.contentMode, scale: self.displayScale)
             .retry(maxCount: 3, interval: .seconds(1))
             .fade(duration: 0.25)
             .placeholder { _ in
@@ -38,9 +42,12 @@ public struct CachedAsyncImage<Placeholder: View>: View {
 
     // MARK: Private
 
+    @Environment(\.displayScale) private var displayScale
+
     private let url: URL?
     private let placeholder: () -> Placeholder
     private let contentMode: SwiftUI.ContentMode
+    private let targetSize: CGSize?
 }
 
 // MARK: - Convenience Initializers
@@ -54,10 +61,12 @@ extension CachedAsyncImage where Placeholder == AnyView {
     public init(
         url: URL?,
         contentMode: SwiftUI.ContentMode = .fill,
+        targetSize: CGSize? = nil,
         placeholderSystemImage: String = "photo"
     ) {
         self.url = url
         self.contentMode = contentMode
+        self.targetSize = targetSize
         self.placeholder = {
             AnyView(
                 Image(systemName: placeholderSystemImage)
@@ -76,11 +85,13 @@ extension CachedAsyncImage where Placeholder == AnyView {
     public init(
         urlString: String?,
         contentMode: SwiftUI.ContentMode = .fill,
+        targetSize: CGSize? = nil,
         placeholderSystemImage: String = "photo"
     ) {
         self.init(
             url: urlString.flatMap { URL(string: $0) },
             contentMode: contentMode,
+            targetSize: targetSize,
             placeholderSystemImage: placeholderSystemImage
         )
     }
@@ -104,11 +115,13 @@ public struct CachedPhaseImage<Loading: View, Failure: View>: View {
     public init(
         url: URL?,
         contentMode: SwiftUI.ContentMode = .fill,
+        targetSize: CGSize? = nil,
         @ViewBuilder loading: @escaping () -> Loading,
         @ViewBuilder failure: @escaping () -> Failure
     ) {
         self.url = url
         self.contentMode = contentMode
+        self.targetSize = targetSize
         self.loading = loading
         self.failure = failure
     }
@@ -119,6 +132,7 @@ public struct CachedPhaseImage<Loading: View, Failure: View>: View {
         Group {
             if let url = self.url, !self.didFail {
                 KFImage(url)
+                    .downsampled(to: self.targetSize, contentMode: self.contentMode, scale: self.displayScale)
                     .retry(maxCount: 3, interval: .seconds(1))
                     .fade(duration: 0.25)
                     .onFailure { _ in self.didFail = true }
@@ -137,11 +151,27 @@ public struct CachedPhaseImage<Loading: View, Failure: View>: View {
     // MARK: Private
 
     @State private var didFail = false
+    @Environment(\.displayScale) private var displayScale
 
     private let url: URL?
     private let contentMode: SwiftUI.ContentMode
+    private let targetSize: CGSize?
     private let loading: () -> Loading
     private let failure: () -> Failure
+}
+
+// MARK: - KFImage + downsampling
+
+extension KFImage {
+    fileprivate func downsampled(to size: CGSize?, contentMode: SwiftUI.ContentMode, scale: CGFloat) -> KFImage {
+        guard let size else {
+            return self
+        }
+        // Downsampling caps the longer side; fill shows the shorter one at full size, so leave room for up to 2:1.
+        let factor: CGFloat = contentMode == .fill ? 2 : 1
+        let target = CGSize(width: size.width * factor, height: size.height * factor)
+        return self.downsampling(size: target).scaleFactor(scale).cacheOriginalImage()
+    }
 }
 
 // MARK: - Preview

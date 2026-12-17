@@ -509,16 +509,16 @@ public struct CalendarHeatmapView: View {
                                 if let dayData = todayData {
                                     Text(self.dayFormatter.string(from: dayData.date))
                                         .font(.caption.weight(.medium))
-                                        .foregroundColor(self.theme.colors.textSecondary)
+                                        .foregroundStyle(self.theme.colors.textSecondary)
 
                                     Text(self.formatValue(dayData.value))
                                         .font(.title.weight(.bold))
-                                        .foregroundColor(dayData.isGoalMet ? .white : self.theme.colors.textPrimary)
+                                        .foregroundStyle(dayData.isGoalMet ? .white : self.theme.colors.textPrimary)
 
                                     if dayData.isGoalMet {
                                         Image(systemName: "checkmark.circle.fill")
                                             .font(.title2)
-                                            .foregroundColor(.white.opacity(0.9))
+                                            .foregroundStyle(.white.opacity(0.9))
                                             .accessibilityHidden(true)
                                     }
                                 } else {
@@ -529,7 +529,7 @@ public struct CalendarHeatmapView: View {
                                         comment: "Calendar heatmap empty day label"
                                     ))
                                     .font(.subheadline)
-                                    .foregroundColor(self.theme.colors.textSecondary)
+                                    .foregroundStyle(self.theme.colors.textSecondary)
                                 }
                             }
                         )
@@ -554,7 +554,7 @@ public struct CalendarHeatmapView: View {
                                 : self.dateFormatter.string(from: dayData.date)
                         )
                         .font(.subheadline.weight(.medium))
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                     }
                 }
                 Spacer()
@@ -578,7 +578,7 @@ public struct CalendarHeatmapView: View {
                         // Day abbreviation
                         Text(self.shortDayFormatter.string(from: dayData.date))
                             .font(.caption2.weight(.medium))
-                            .foregroundColor(self.theme.colors.textTertiary)
+                            .foregroundStyle(self.theme.colors.textTertiary)
 
                         // Day cell
                         RoundedRectangle(cornerRadius: cellSize * 0.25)
@@ -589,7 +589,7 @@ public struct CalendarHeatmapView: View {
                                     if dayData.isGoalMet {
                                         Image(systemName: "checkmark")
                                             .font(.system(size: cellSize * 0.35, weight: .semibold))
-                                            .foregroundColor(.white)
+                                            .foregroundStyle(.white)
                                             .accessibilityHidden(true)
                                     }
                                 }
@@ -603,7 +603,7 @@ public struct CalendarHeatmapView: View {
                         // Day number
                         Text(verbatim: "\(Calendar.current.component(.day, from: dayData.date))")
                             .font(.caption2)
-                            .foregroundColor(
+                            .foregroundStyle(
                                 Calendar.current.isDateInToday(dayData.date)
                                     ? self.accentColor
                                     : self.theme.colors.textSecondary
@@ -628,7 +628,7 @@ public struct CalendarHeatmapView: View {
                 ForEach(self.weekdaySymbols, id: \.self) { symbol in
                     Text(symbol)
                         .font(.caption2.weight(.medium))
-                        .foregroundColor(self.theme.colors.textTertiary)
+                        .foregroundStyle(self.theme.colors.textTertiary)
                         .frame(width: cellSize)
                 }
             }
@@ -709,7 +709,7 @@ public struct CalendarHeatmapView: View {
                             // Month header
                             Text(self.shortMonthFormatter.string(from: monthGrid.month))
                                 .font(.caption2.weight(.semibold))
-                                .foregroundColor(self.theme.colors.textSecondary)
+                                .foregroundStyle(self.theme.colors.textSecondary)
 
                             // Mini month grid
                             LazyVGrid(
@@ -750,12 +750,12 @@ public struct CalendarHeatmapView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(self.title)
                     .font(.headline.weight(.semibold))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
 
                 if let subtitle {
                     Text(subtitle)
                         .font(.subheadline)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                 }
             }
 
@@ -776,7 +776,7 @@ public struct CalendarHeatmapView: View {
                     if self.showMonthHeaders {
                         Text(self.dateFormatter.string(from: monthGrid.month))
                             .font(.caption.weight(.semibold))
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                     }
 
                     // Week days grid
@@ -800,7 +800,7 @@ public struct CalendarHeatmapView: View {
                     if self.showMonthHeaders {
                         Text(self.dateFormatter.string(from: monthGrid.month))
                             .font(.caption.weight(.semibold))
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                     }
 
                     // Week days grid - fixed height to prevent month height variance
@@ -839,7 +839,7 @@ public struct CalendarHeatmapView: View {
                     comment: "Calendar heatmap legend label for low intensity"
                 ))
                 .font(.caption2)
-                .foregroundColor(self.theme.colors.textTertiary)
+                .foregroundStyle(self.theme.colors.textTertiary)
 
                 HStack(spacing: 2) {
                     // Empty
@@ -867,7 +867,7 @@ public struct CalendarHeatmapView: View {
                     comment: "Calendar heatmap legend label for high intensity"
                 ))
                 .font(.caption2)
-                .foregroundColor(self.theme.colors.textTertiary)
+                .foregroundStyle(self.theme.colors.textTertiary)
             }
 
             Spacer()
@@ -876,7 +876,7 @@ public struct CalendarHeatmapView: View {
             if let streakInfo {
                 Text(L10n.format("calendar.heatmap.total_days_format", streakInfo.totalDays))
                     .font(.caption2)
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
             }
         }
     }
@@ -887,12 +887,12 @@ public struct CalendarHeatmapView: View {
                 Image("fire")
                     .resizable().renderingMode(.template).aspectRatio(contentMode: .fit)
                     .frame(width: 14, height: 14)
-                    .foregroundColor(self.accentColor)
+                    .foregroundStyle(self.accentColor)
                     .accessibilityHidden(true)
 
                 Text(verbatim: "\(info.currentStreak)")
                     .font(.caption.weight(.bold))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
             }
 
             Text(String(
@@ -902,7 +902,7 @@ public struct CalendarHeatmapView: View {
                 comment: "Calendar heatmap streak badge label"
             ))
             .font(.caption2)
-            .foregroundColor(self.theme.colors.textSecondary)
+            .foregroundStyle(self.theme.colors.textSecondary)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)

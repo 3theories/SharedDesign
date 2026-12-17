@@ -80,12 +80,12 @@ public struct InsightCard: View {
                 AppIconView(name: self.icon, isSystemIcon: self.isSystemIcon)
                     .font(.system(size: 17))
                     .frame(width: 20, height: 20)
-                    .foregroundColor(self.iconColor)
+                    .foregroundStyle(self.iconColor)
                     .accessibilityHidden(true)
 
                 Text(self.title)
                     .font(self.theme.typography.caption1)
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
 
                 Spacer()
 
@@ -98,14 +98,14 @@ public struct InsightCard: View {
                         Text(trend.text)
                             .font(self.theme.typography.caption2.weight(.medium))
                     }
-                    .foregroundColor(trend.color)
+                    .foregroundStyle(trend.color)
                 }
 
                 // Progressive disclosure indicator
                 if self.enableProgressive {
                     Image(systemName: "chevron.down")
                         .font(self.theme.typography.caption2.weight(.medium))
-                        .foregroundColor(self.theme.colors.textTertiary)
+                        .foregroundStyle(self.theme.colors.textTertiary)
                         .rotationEffect(.degrees(self.isExpanded ? 180 : 0))
                         .animation(AnimationConstants.Spring.quick, value: self.isExpanded)
                         .accessibilityHidden(true)
@@ -115,13 +115,13 @@ public struct InsightCard: View {
             // Value
             Text(self.value)
                 .font(self.theme.typography.title2.weight(.bold))
-                .foregroundColor(self.theme.colors.textPrimary)
+                .foregroundStyle(self.theme.colors.textPrimary)
 
             // Optional subtitle
             if let subtitle {
                 Text(subtitle)
                     .font(self.theme.typography.caption1)
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
             }
 
             // Progressive disclosure content

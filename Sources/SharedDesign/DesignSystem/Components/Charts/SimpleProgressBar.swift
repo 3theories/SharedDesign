@@ -91,13 +91,13 @@ public struct SimpleProgressBar: View {
                 if let icon {
                     AppIconView(name: icon, isSystemIcon: self.isSystemIcon)
                         .frame(width: 14, height: 14)
-                        .foregroundColor(self.color)
+                        .foregroundStyle(self.color)
                 }
 
                 if let title {
                     Text(title)
                         .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
                 }
             }
 
@@ -108,13 +108,13 @@ public struct SimpleProgressBar: View {
                 if let value {
                     Text(value)
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
                 }
 
                 if self.showPercentage {
                     Text(verbatim: "\(Int(self.animatedProgress * 100))%")
                         .font(.system(size: 14, weight: .medium, design: .rounded))
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                 }
             }
         }
@@ -163,11 +163,11 @@ public struct SimpleProgressBar: View {
             Image("target")
                 .resizable().aspectRatio(contentMode: .fit)
                 .frame(width: 11, height: 11)
-                .foregroundColor(self.theme.colors.textTertiary)
+                .foregroundStyle(self.theme.colors.textTertiary)
 
             Text(L10n.format("chart.simple_progress.target_format", self.target!))
                 .font(.system(size: 12, weight: .medium))
-                .foregroundColor(self.theme.colors.textSecondary)
+                .foregroundStyle(self.theme.colors.textSecondary)
 
             Spacer()
         }

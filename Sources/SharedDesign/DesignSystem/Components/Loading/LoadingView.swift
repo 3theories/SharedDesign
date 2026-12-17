@@ -104,7 +104,7 @@ public struct LoadingView: View {
             if let message {
                 Text(message)
                     .font(self.theme.typography.subheadline)
-                    .foregroundColor(self.theme.colors.onSurface.opacity(0.6))
+                    .foregroundStyle(self.theme.colors.onSurface.opacity(0.6))
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }

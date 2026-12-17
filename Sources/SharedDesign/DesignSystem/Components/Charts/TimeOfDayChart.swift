@@ -56,7 +56,7 @@ public struct TimeOfDayChart: View {
             if let title {
                 Text(title)
                     .font(.headline.weight(.semibold))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
             }
 
             Chart(self.completeData) { item in

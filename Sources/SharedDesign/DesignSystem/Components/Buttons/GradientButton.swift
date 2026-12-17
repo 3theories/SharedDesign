@@ -92,7 +92,7 @@ public struct GradientButton: View {
                     }
                 }
             }
-            .foregroundColor(.white)
+            .foregroundStyle(.white)
             .frame(maxWidth: self.isFullWidth ? .infinity : nil)
             .frame(height: self.height)
             .clipShape(Capsule())

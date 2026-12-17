@@ -333,7 +333,7 @@ public struct PremiumBadge: View {
     public var body: some View {
         Text(self.text)
             .font(self.theme.typography.caption2.weight(.bold))
-            .foregroundColor(.white)
+            .foregroundStyle(.white)
             .padding(.horizontal, self.theme.spacing.sm)
             .padding(.vertical, self.theme.spacing.xxs)
             .background(

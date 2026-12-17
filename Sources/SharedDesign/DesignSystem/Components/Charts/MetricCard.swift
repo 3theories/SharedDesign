@@ -86,12 +86,12 @@ public struct MetricCard: View {
                 if let icon {
                     AppIconView(name: icon, isSystemIcon: self.isSystemIcon)
                         .frame(width: self.size.iconSize - 2, height: self.size.iconSize - 2)
-                        .foregroundColor(self.color)
+                        .foregroundStyle(self.color)
                 }
 
                 Text(self.title)
                     .font(self.size.titleFont.weight(.medium))
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
 
                 Spacer()
             }
@@ -99,7 +99,7 @@ public struct MetricCard: View {
             // Main value
             Text(self.value)
                 .font(self.size.valueFont)
-                .foregroundColor(self.theme.colors.textPrimary)
+                .foregroundStyle(self.theme.colors.textPrimary)
 
             // Change indicator
             if let change {
@@ -124,12 +124,12 @@ public struct MetricCard: View {
             if let changeValue {
                 Image(systemName: changeValue >= 0 ? "arrow.up" : "arrow.down")
                     .font(.caption2.weight(.medium))
-                    .foregroundColor(changeValue >= 0 ? .green : .red)
+                    .foregroundStyle(changeValue >= 0 ? .green : .red)
             }
 
             Text(text)
                 .font(.caption.weight(.medium))
-                .foregroundColor(
+                .foregroundStyle(
                     changeValue == nil
                         ? self.theme.colors.textTertiary
                         : (changeValue! >= 0 ? .green : .red)

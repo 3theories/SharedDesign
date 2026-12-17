@@ -401,7 +401,7 @@ public struct SharedMetricCard: View {
                     self.onQuickAdd?()
                 } label: {
                     Image(systemName: "plus.circle.fill")
-                        .foregroundColor(self.color)
+                        .foregroundStyle(self.color)
                         .font(.title3)
                         .accessibilityLabel("Quick Add")
                 }
@@ -433,7 +433,7 @@ public struct SharedMetricCard: View {
 
                 AppIconView(name: icon, isSystemIcon: self.isSystemIcon)
                     .frame(width: self.size.iconSize, height: self.size.iconSize)
-                    .foregroundColor(self.color)
+                    .foregroundStyle(self.color)
                     .scaleEffect(self.iconScale)
                     .accessibilityHidden(true)
             }
@@ -528,16 +528,16 @@ public struct SharedMetricCard: View {
                 Image(isPositive ? "arrowupright" : "arrowdownright").resizable().aspectRatio(contentMode: .fit)
                     .frame(width: 16, height: 16)
                     .font(.caption2.weight(.bold))
-                    .foregroundColor(indicatorColor)
+                    .foregroundStyle(indicatorColor)
                     .accessibilityHidden(true)
 
                 Text(change.text)
                     .font(.caption.weight(.medium))
-                    .foregroundColor(indicatorColor)
+                    .foregroundStyle(indicatorColor)
             } else {
                 Text(change.text)
                     .font(.caption.weight(.medium))
-                    .foregroundColor(self.theme.colors.textTertiary)
+                    .foregroundStyle(self.theme.colors.textTertiary)
             }
         }
     }

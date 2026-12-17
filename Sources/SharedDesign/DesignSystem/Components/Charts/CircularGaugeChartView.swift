@@ -65,7 +65,7 @@ public struct CircularGaugeChartView: View {
                 Text(verbatim: "\(Int(self.displayProgress * 100))%")
                     .font(self.theme.typography.title1)
                     .fontWeight(.bold)
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
             }
         }
         .onAppear {

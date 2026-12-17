@@ -47,18 +47,18 @@ public struct ShimmerModifier: ViewModifier {
                                                 .init(color: self.effectiveHighlightColor.opacity(0.3), location: 0.6),
                                                 .init(color: self.effectiveHighlightColor.opacity(0), location: 1)
                                             ]),
-                                            startPoint: UnitPoint(x: self.phase - gradientWidth, y: 0.5),
-                                            endPoint: UnitPoint(x: self.phase + gradientWidth, y: 0.5)
+                                            startPoint: UnitPoint(x: self.effectivePhase - gradientWidth, y: 0.5),
+                                            endPoint: UnitPoint(x: self.effectivePhase + gradientWidth, y: 0.5)
                                         )
                                     )
                                     .animation(
                                         Animation.linear(duration: 2.5)
                                             .repeatForever(autoreverses: false),
-                                        value: self.phase
+                                        value: self.effectivePhase
                                     )
                             )
                             .onAppear {
-                                guard !self.reduceMotion else { return }
+                                guard !self.reduceMotion, self.groupPhase == nil else { return }
                                 self.phase = 1.3
                             }
                     }
@@ -71,6 +71,7 @@ public struct ShimmerModifier: ViewModifier {
     // MARK: Private
 
     @State private var phase: CGFloat = 0
+    @Environment(\.shimmerGroupPhase) private var groupPhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.theme) private var theme
@@ -78,6 +79,10 @@ public struct ShimmerModifier: ViewModifier {
     private let isLoading: Bool
     private let baseColor: Color?
     private let highlightColor: Color?
+
+    private var effectivePhase: CGFloat {
+        self.groupPhase ?? self.phase
+    }
 
     private var effectiveBaseColor: Color {
         self.baseColor ?? (
@@ -96,9 +101,37 @@ public struct ShimmerModifier: ViewModifier {
     }
 }
 
+// MARK: - ShimmerGroup
+
+/// Drives every shimmer inside it from one phase, so a skeleton's lines sweep together.
+public struct ShimmerGroupModifier: ViewModifier {
+    public init() {}
+
+    public func body(content: Content) -> some View {
+        content
+            .environment(\.shimmerGroupPhase, self.phase)
+            .onAppear {
+                guard !self.reduceMotion else { return }
+                self.phase = 1.3
+            }
+    }
+
+    @State private var phase: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+}
+
+extension EnvironmentValues {
+    @Entry var shimmerGroupPhase: CGFloat?
+}
+
 // MARK: - View Extension
 
 extension View {
+    /// Share one shimmer phase across every shimmer inside this view. Shimmers that first appear after the group stay still.
+    public func shimmerGroup() -> some View {
+        modifier(ShimmerGroupModifier())
+    }
+
     /// Apply shimmer loading effect
     public func shimmer(
         isLoading: Bool = true,
@@ -170,6 +203,7 @@ public struct ShimmerListItem: View {
             }
         }
         .padding(self.theme.spacing.md)
+        .shimmerGroup()
     }
 
     // MARK: Private
@@ -227,6 +261,7 @@ public struct ShimmerCard: View {
         }
         .background(self.theme.colors.surface)
         .clipShape(RoundedRectangle(cornerRadius: self.theme.sizing.cornerRadius.medium))
+        .shimmerGroup()
     }
 
     // MARK: Private

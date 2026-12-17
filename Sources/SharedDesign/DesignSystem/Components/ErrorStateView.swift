@@ -28,20 +28,20 @@ public struct ErrorStateView: View {
 
                 Image(systemName: self.icon)
                     .font(self.theme.typography.largeTitle)
-                    .foregroundColor(self.theme.colors.error)
+                    .foregroundStyle(self.theme.colors.error)
                     .accessibilityHidden(true)
             }
 
             VStack(spacing: self.theme.spacing.sm) {
                 Text(self.title)
                     .font(self.theme.typography.headline)
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
                     .multilineTextAlignment(.center)
 
                 if let message {
                     Text(message)
                         .font(self.theme.typography.body)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                         .multilineTextAlignment(.center)
                 }
             }
@@ -50,7 +50,7 @@ public struct ErrorStateView: View {
                 Button(action: action) {
                     Text(L10n.string("common.action.try_again", defaultValue: "Try Again"))
                         .font(self.theme.typography.body.weight(.medium))
-                        .foregroundColor(self.theme.colors.primary)
+                        .foregroundStyle(self.theme.colors.primary)
                         .padding(.horizontal, self.theme.spacing.lg)
                         .padding(.vertical, self.theme.spacing.sm)
                         .background(

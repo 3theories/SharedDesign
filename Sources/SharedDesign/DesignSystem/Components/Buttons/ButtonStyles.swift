@@ -22,7 +22,7 @@ public struct RoundedButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundColor(self.isEnabled ? self.foregroundColor : self.foregroundColor.opacity(0.6))
+            .foregroundStyle(self.isEnabled ? self.foregroundColor : self.foregroundColor.opacity(0.6))
             .frame(maxWidth: .infinity)
             .frame(height: self.height)
             .background(
@@ -68,7 +68,7 @@ public struct PillButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.subheadline.weight(.medium))
-            .foregroundColor(self.isEnabled ? self.foregroundColor : self.foregroundColor.opacity(0.6))
+            .foregroundStyle(self.isEnabled ? self.foregroundColor : self.foregroundColor.opacity(0.6))
             .padding(.horizontal, self.horizontalPadding)
             .padding(.vertical, self.verticalPadding)
             .background(
@@ -177,7 +177,7 @@ public struct FloatingActionButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.title2)
-            .foregroundColor(self.isEnabled ? self.foregroundColor : self.foregroundColor.opacity(0.6))
+            .foregroundStyle(self.isEnabled ? self.foregroundColor : self.foregroundColor.opacity(0.6))
             .frame(width: self.size, height: self.size)
             .background(
                 Circle()

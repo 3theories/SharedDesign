@@ -41,7 +41,7 @@ import SwiftUI
                         Text(label)
                             .font(self.theme.typography.subheadline)
                             .fontWeight(.medium)
-                            .foregroundColor(self.theme.colors.textPrimary)
+                            .foregroundStyle(self.theme.colors.textPrimary)
                     }
                     .padding(.horizontal, self.theme.spacing.xs)
                 }
@@ -73,11 +73,11 @@ import SwiftUI
                         Text(self.optionLabel(self.selection))
                             .font(self.theme.typography.title3)
                             .fontWeight(.semibold)
-                            .foregroundColor(self.theme.colors.textPrimary)
+                            .foregroundStyle(self.theme.colors.textPrimary)
 
                         Image(systemName: "chevron.up.chevron.down")
                             .font(self.theme.typography.caption1)
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                             .accessibilityHidden(true)
                     }
                     .padding(.horizontal, self.theme.spacing.md)

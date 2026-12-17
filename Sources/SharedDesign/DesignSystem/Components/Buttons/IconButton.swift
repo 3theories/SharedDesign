@@ -69,7 +69,7 @@ public struct IconButton: View {
                             .frame(width: self.iconSize, height: self.iconSize)
                     }
                 }
-                .foregroundColor(self.foregroundColor)
+                .foregroundStyle(self.foregroundColor)
             }
             .frame(width: self.diameter, height: self.diameter)
         }

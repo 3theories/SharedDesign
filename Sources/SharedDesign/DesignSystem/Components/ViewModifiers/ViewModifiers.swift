@@ -159,19 +159,19 @@ struct MaskedContentOverlay: View {
                         Image("lock")
                             .resizable().aspectRatio(contentMode: .fit)
                             .frame(width: 34, height: 34)
-                            .foregroundColor(self.theme.colors.primary)
+                            .foregroundStyle(self.theme.colors.primary)
                     }
 
                     VStack(spacing: self.theme.spacing.sm) {
                         Text(self.title)
                             .font(self.theme.typography.headline)
                             .fontWeight(.semibold)
-                            .foregroundColor(self.theme.colors.textPrimary)
+                            .foregroundStyle(self.theme.colors.textPrimary)
                             .multilineTextAlignment(.center)
 
                         Text(self.description)
                             .font(self.theme.typography.body)
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                             .multilineTextAlignment(.center)
                     }
 
@@ -183,7 +183,7 @@ struct MaskedContentOverlay: View {
                                 .font(self.theme.typography.headline)
                                 .fontWeight(.medium)
                         }
-                        .foregroundColor(self.theme.colors.onPrimary)
+                        .foregroundStyle(self.theme.colors.onPrimary)
                         .padding(.horizontal, self.theme.spacing.lg)
                         .padding(.vertical, self.theme.spacing.sm)
                         .background(self.theme.colors.primary)

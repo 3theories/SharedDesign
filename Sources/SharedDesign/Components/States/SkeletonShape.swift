@@ -251,6 +251,7 @@ public struct SkeletonTextBlock: View {
                 )
             }
         }
+        .shimmerGroup()
     }
 
     // MARK: Internal
@@ -308,6 +309,7 @@ public struct SkeletonRow: View {
                 SkeletonShape.icon(size: 20)
             }
         }
+        .shimmerGroup()
     }
 
     // MARK: Internal
@@ -357,6 +359,7 @@ public struct SkeletonMetric: View {
         .padding(self.theme.spacing.md)
         .background(self.theme.colors.surface1)
         .clipShape(RoundedRectangle(cornerRadius: self.theme.sizing.cornerRadius.medium))
+        .shimmerGroup()
     }
 
     // MARK: Internal

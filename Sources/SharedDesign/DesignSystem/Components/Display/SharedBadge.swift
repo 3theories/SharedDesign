@@ -56,7 +56,7 @@ public struct SharedBadge: View {
                 .font(self.textFont)
                 .fontWeight(self.fontWeight)
         }
-        .foregroundColor(self.foregroundColor)
+        .foregroundStyle(self.foregroundColor)
         .padding(.horizontal, self.horizontalPadding)
         .padding(.vertical, self.verticalPadding)
         .background(self.backgroundView)

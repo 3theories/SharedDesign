@@ -28,14 +28,14 @@ public struct PremiumFormSection<Content: View>: View {
                     if let icon {
                         AppIconView(name: icon, isSystemIcon: self.isSystemIcon)
                             .frame(width: 17, height: 17)
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                             .accessibilityHidden(true)
                     }
 
                     Text(title)
                         .font(self.theme.typography.caption1)
                         .fontWeight(.semibold)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                         .textCase(.uppercase)
                         .kerning(0.5)
                         .accessibilityAddTraits(.isHeader)
