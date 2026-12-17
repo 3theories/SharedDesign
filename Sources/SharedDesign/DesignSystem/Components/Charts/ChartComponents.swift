@@ -64,7 +64,7 @@ public struct CircularProgressRing: View {
             if self.showValue {
                 Text(self.valueFormatter(self.animatedProgress))
                     .font(.system(size: min(self.size * 0.25, 14), weight: .medium, design: .rounded))
-                    .foregroundColor(self.primaryColor)
+                    .foregroundStyle(self.primaryColor)
             }
         }
         .frame(width: self.size, height: self.size)
@@ -162,7 +162,7 @@ public struct ChartLinearProgressBar: View {
                 if self.showPercentage && self.animatedProgress > 0.1 {
                     Text(verbatim: "\(Int(self.animatedProgress * 100))%")
                         .font(self.theme.typography.caption2)
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .padding(.horizontal, SpacingScale.xxs)
                         .position(
                             x: (geometry.size.width * self.animatedProgress) / 2,
@@ -241,11 +241,11 @@ public struct ChartInsightCard: View {
         HStack(spacing: SpacingScale.xs) {
             Image(systemName: self.icon)
                 .font(self.theme.typography.caption1)
-                .foregroundColor(self.type.iconColor(from: self.theme))
+                .foregroundStyle(self.type.iconColor(from: self.theme))
 
             Text(self.message)
                 .font(self.theme.typography.caption1)
-                .foregroundColor(self.theme.colors.textSecondary)
+                .foregroundStyle(self.theme.colors.textSecondary)
 
             Spacer()
         }
@@ -334,11 +334,11 @@ public struct SegmentedRingChart: View {
                 VStack(spacing: 2) {
                     Text(String(format: "%.0f", total))
                         .font(self.theme.typography.title3)
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
 
                     Text(L10n.string("chart.ring.total", defaultValue: "Total"))
                         .font(self.theme.typography.caption2)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                 }
             }
         }

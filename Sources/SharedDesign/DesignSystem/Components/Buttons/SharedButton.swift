@@ -114,7 +114,7 @@ public struct SharedButton: View {
                 self.contentView
                     .padding(.horizontal, self.horizontalPadding)
             }
-            .foregroundColor(self.effectiveForegroundColor)
+            .foregroundStyle(self.effectiveForegroundColor)
             .frame(maxWidth: self.isFullWidth ? .infinity : nil)
             .frame(minHeight: self.height)
             .fixedSize(horizontal: false, vertical: true)

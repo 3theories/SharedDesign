@@ -326,7 +326,7 @@ public struct InsightsHighlightCard: View {
 
                 AppIconView(name: self.data.icon, isSystemIcon: self.data.isSystemIcon)
                     .frame(width: 16, height: 16)
-                    .foregroundColor(self.data.category.primaryColor)
+                    .foregroundStyle(self.data.category.primaryColor)
                     .scaleEffect(self.iconScale)
                     .opacity(self.iconOpacity)
             }
@@ -384,7 +384,7 @@ public struct InsightsHighlightCard: View {
             if let subtitle = data.subtitle {
                 Text(subtitle)
                     .font(self.size == .hero ? .subheadline : .caption)
-                    .foregroundColor(self.theme.colors.textTertiary)
+                    .foregroundStyle(self.theme.colors.textTertiary)
                     .lineLimit(self.size == .compact ? 1 : 2)
                     .opacity(self.contentOpacity)
             }
@@ -399,11 +399,11 @@ public struct InsightsHighlightCard: View {
         HStack(spacing: 3) {
             AppIconView(name: trend.icon, isSystemIcon: trend.isSystemIcon)
                 .frame(width: 10, height: 10)
-                .foregroundColor(trend.color)
+                .foregroundStyle(trend.color)
 
             Text(value)
                 .font(.caption2.weight(.semibold))
-                .foregroundColor(trend.color)
+                .foregroundStyle(trend.color)
                 .lineLimit(1)
         }
         .padding(.horizontal, 6)
@@ -418,11 +418,11 @@ public struct InsightsHighlightCard: View {
         HStack(spacing: 2) {
             AppIconView(name: trend.icon, isSystemIcon: trend.isSystemIcon)
                 .frame(width: 10, height: 10)
-                .foregroundColor(trend.color)
+                .foregroundStyle(trend.color)
 
             Text(value)
                 .font(.caption2.weight(.medium))
-                .foregroundColor(trend.color)
+                .foregroundStyle(trend.color)
         }
     }
 
@@ -430,11 +430,11 @@ public struct InsightsHighlightCard: View {
         HStack(spacing: 4) {
             AppIconView(name: achievement.icon, isSystemIcon: achievement.isSystemIcon)
                 .frame(width: 10, height: 10)
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
 
             Text(achievement.title)
                 .font(.caption2.weight(.bold))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .lineLimit(1)
         }
         .padding(.horizontal, 10)

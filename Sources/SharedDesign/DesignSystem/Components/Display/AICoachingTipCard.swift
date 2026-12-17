@@ -43,7 +43,7 @@ public struct AICoachingTipCard: View {
                     comment: "AI coaching tip card header label"
                 ))
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundColor(self.theme.colors.textSecondary)
+                .foregroundStyle(self.theme.colors.textSecondary)
 
                 Spacer()
             }
@@ -63,7 +63,7 @@ public struct AICoachingTipCard: View {
             } else {
                 Text(self.tip)
                     .font(.system(size: 17, weight: .medium, design: .rounded))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineSpacing(6)
                     .tracking(0.15)

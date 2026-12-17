@@ -59,7 +59,7 @@ import SwiftUI
                         Text(label)
                             .font(self.theme.typography.subheadline)
                             .fontWeight(.medium)
-                            .foregroundColor(self.theme.colors.textPrimary)
+                            .foregroundStyle(self.theme.colors.textPrimary)
                     }
                     .padding(.horizontal, self.theme.spacing.xs)
                 }
@@ -76,7 +76,7 @@ import SwiftUI
                     TextField(self.placeholder, text: self.textBinding)
                         .font(self.theme.typography.title3)
                         .fontWeight(.semibold)
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
                         .keyboardType(self.keyboardType)
                         .multilineTextAlignment(.trailing)
                         .focused(self.$isFocused)
@@ -89,7 +89,7 @@ import SwiftUI
                         Text(unit)
                             .font(self.theme.typography.body)
                             .fontWeight(.medium)
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                             .frame(width: 40, alignment: .leading)
                     }
                 }

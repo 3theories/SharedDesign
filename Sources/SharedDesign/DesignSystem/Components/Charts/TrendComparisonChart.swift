@@ -157,12 +157,12 @@ public struct TrendComparisonChart: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(self.title)
                     .font(.headline.weight(.semibold))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
 
                 if let subtitle {
                     Text(subtitle)
                         .font(.subheadline)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                 }
             }
 
@@ -232,7 +232,7 @@ public struct TrendComparisonChart: View {
                     .annotation(position: .topTrailing) {
                         Text(L10n.string("chart.trend_comparison.goal_label"))
                             .font(.caption2)
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                             .padding(.horizontal, 4)
                             .background(self.theme.colors.surface)
                     }
@@ -297,12 +297,12 @@ public struct TrendComparisonChart: View {
         HStack(spacing: 4) {
             AppIconView(name: trend.icon, isSystemIcon: trend.isSystemIcon)
                 .frame(width: 12, height: 12)
-                .foregroundColor(trend.color)
+                .foregroundStyle(trend.color)
                 .accessibilityHidden(true)
 
             Text(verbatim: self.formatChangePercent(changePercent))
                 .font(.caption.weight(.semibold))
-                .foregroundColor(trend.color)
+                .foregroundStyle(trend.color)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
@@ -318,28 +318,28 @@ public struct TrendComparisonChart: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L10n.string("chart.trend_comparison.current_label"))
                     .font(.caption.weight(.medium))
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
 
                 Text(self.formatValue(metrics.currentPeriodAverage))
                     .font(.title3.weight(.bold))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
             }
 
             // Comparison arrow
             AppIconView(name: metrics.trend.icon, isSystemIcon: metrics.trend.isSystemIcon)
                 .frame(width: 20, height: 20)
-                .foregroundColor(metrics.trend.color)
+                .foregroundStyle(metrics.trend.color)
                 .accessibilityHidden(true)
 
             // Previous period
             VStack(alignment: .leading, spacing: 2) {
                 Text(L10n.string("chart.trend_comparison.previous_label"))
                     .font(.caption.weight(.medium))
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
 
                 Text(self.formatValue(metrics.previousPeriodAverage))
                     .font(.title3.weight(.bold))
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
             }
 
             Spacer()
@@ -348,11 +348,11 @@ public struct TrendComparisonChart: View {
             VStack(alignment: .trailing, spacing: 2) {
                 Text(L10n.string("chart.trend_comparison.change_label", defaultValue: "Change"))
                     .font(.caption.weight(.medium))
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
 
                 Text(verbatim: self.formatChangePercent(metrics.changePercent))
                     .font(.title3.weight(.bold))
-                    .foregroundColor(metrics.trend.color)
+                    .foregroundStyle(metrics.trend.color)
             }
         }
         .padding(12)

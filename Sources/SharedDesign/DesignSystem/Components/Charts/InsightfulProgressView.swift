@@ -173,11 +173,11 @@ public struct InsightfulProgressView: View {
             VStack(alignment: .leading, spacing: SpacingScale.xxs) {
                 Text(self.title)
                     .font(self.theme.typography.subheadline)
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
 
                 Text(verbatim: "\(Int(self.data.current)) / \(Int(self.data.target)) \(self.data.unit)")
                     .font(self.theme.typography.caption1)
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
             }
 
             Spacer()
@@ -186,7 +186,7 @@ public struct InsightfulProgressView: View {
             if !self.data.insight.isEmpty {
                 Text(self.data.insight)
                     .font(self.theme.typography.caption1)
-                    .foregroundColor(self.data.performanceColor)
+                    .foregroundStyle(self.data.performanceColor)
                     .multilineTextAlignment(.trailing)
             }
         }
@@ -204,7 +204,7 @@ public struct InsightfulProgressView: View {
             HStack {
                 Text(self.title)
                     .font(self.theme.typography.headline)
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
 
                 Spacer()
 
@@ -212,11 +212,11 @@ public struct InsightfulProgressView: View {
                     HStack(spacing: SpacingScale.xxs) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(self.theme.typography.caption1)
-                            .foregroundColor(self.theme.colors.success)
+                            .foregroundStyle(self.theme.colors.success)
                             .accessibilityHidden(true)
                         Text(L10n.string("chart.insightful_progress.complete", defaultValue: "Complete"))
                             .font(self.theme.typography.caption1)
-                            .foregroundColor(self.theme.colors.success)
+                            .foregroundStyle(self.theme.colors.success)
                     }
                 }
             }
@@ -225,17 +225,17 @@ public struct InsightfulProgressView: View {
             HStack(alignment: .bottom, spacing: SpacingScale.xxs) {
                 Text(verbatim: "\(Int(self.data.current))")
                     .font(self.theme.typography.title2)
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
 
                 Text(verbatim: "/ \(Int(self.data.target)) \(self.data.unit)")
                     .font(self.theme.typography.subheadline)
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
 
                 Spacer()
 
                 Text(verbatim: "\(self.progressPercentage)%")
                     .font(self.theme.typography.title3)
-                    .foregroundColor(self.data.category.primaryColor)
+                    .foregroundStyle(self.data.category.primaryColor)
             }
 
             // Use reusable linear progress component
@@ -262,12 +262,12 @@ public struct InsightfulProgressView: View {
                 HStack(spacing: SpacingScale.xxs) {
                     Image(systemName: change >= 0 ? "arrow.up" : "arrow.down")
                         .font(self.theme.typography.caption2)
-                        .foregroundColor(change >= 0 ? self.theme.colors.success : self.theme.colors.error)
+                        .foregroundStyle(change >= 0 ? self.theme.colors.success : self.theme.colors.error)
                         .accessibilityHidden(true)
 
                     Text("\(change >= 0 ? "+" : "")\(Int(change)) from yesterday")
                         .font(self.theme.typography.caption1)
-                        .foregroundColor(change >= 0 ? self.theme.colors.success : self.theme.colors.error)
+                        .foregroundStyle(change >= 0 ? self.theme.colors.success : self.theme.colors.error)
                 }
             }
         }
@@ -292,7 +292,7 @@ public struct InsightfulProgressView: View {
 
             Text(self.title)
                 .font(self.theme.typography.caption1)
-                .foregroundColor(self.theme.colors.textSecondary)
+                .foregroundStyle(self.theme.colors.textSecondary)
         }
     }
 }

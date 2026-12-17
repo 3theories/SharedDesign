@@ -63,7 +63,7 @@ import SwiftUI
                         Text(label)
                             .font(self.theme.typography.subheadline)
                             .fontWeight(.medium)
-                            .foregroundColor(self.theme.colors.textPrimary)
+                            .foregroundStyle(self.theme.colors.textPrimary)
                     }
                     .padding(.horizontal, self.theme.spacing.xs)
                 }
@@ -78,7 +78,7 @@ import SwiftUI
                     TextField(self.placeholder, text: self.$text)
                         .font(self.theme.typography.title3)
                         .fontWeight(.semibold)
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
                         .textInputAutocapitalization(self.textInputAutocapitalization)
                         .autocorrectionDisabled(self.autocorrectionDisabled)
                         .keyboardType(self.keyboardType)
@@ -91,7 +91,7 @@ import SwiftUI
                     if self.isFocused && !self.text.isEmpty {
                         Button(action: { self.text = "" }) {
                             Image(systemName: "xmark.circle.fill")
-                                .foregroundColor(self.theme.colors.textSecondary)
+                                .foregroundStyle(self.theme.colors.textSecondary)
                                 .imageScale(.medium)
                         }
                         .accessibilityLabel(Text("Clear text", bundle: .module))

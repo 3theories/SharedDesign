@@ -149,7 +149,7 @@ public struct AnimatedProgressRing: View {
 
                     Text(verbatim: "%")
                         .font(.caption)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                 }
                 .scaleEffect(self.scale)
             }

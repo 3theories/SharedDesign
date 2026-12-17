@@ -40,7 +40,7 @@ public struct MetricRow: View {
                 AppIconView(name: icon, isSystemIcon: self.isSystemIcon)
                     .font(.system(size: 17))
                     .frame(width: 20, height: 20)
-                    .foregroundColor(self.iconColor ?? self.theme.colors.textSecondary)
+                    .foregroundStyle(self.iconColor ?? self.theme.colors.textSecondary)
                     .frame(width: 24)
                     .accessibilityHidden(true)
             }
@@ -48,14 +48,14 @@ public struct MetricRow: View {
             // Label
             Text(self.label)
                 .font(self.theme.typography.body)
-                .foregroundColor(self.theme.colors.textPrimary)
+                .foregroundStyle(self.theme.colors.textPrimary)
 
             Spacer()
 
             // Value
             Text(self.value)
                 .font(self.theme.typography.body.weight(.semibold))
-                .foregroundColor(self.valueColor ?? self.theme.colors.textPrimary)
+                .foregroundStyle(self.valueColor ?? self.theme.colors.textPrimary)
 
             // Optional accessory
             if let accessory {
@@ -86,18 +86,18 @@ public struct MetricRow: View {
         case .chevron:
             Image(systemName: "chevron.right")
                 .font(self.theme.typography.caption1)
-                .foregroundColor(self.theme.colors.textTertiary)
+                .foregroundStyle(self.theme.colors.textTertiary)
                 .accessibilityHidden(true)
         case .info:
             Image("info")
                 .resizable().aspectRatio(contentMode: .fit)
                 .frame(width: 12, height: 12)
-                .foregroundColor(self.theme.colors.textSecondary)
+                .foregroundStyle(self.theme.colors.textSecondary)
                 .accessibilityHidden(true)
         case let .badge(text, color):
             Text(text)
                 .font(self.theme.typography.caption2.weight(.medium))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
                 .padding(.horizontal, self.theme.spacing.xs)
                 .padding(.vertical, self.theme.spacing.xxs)
                 .background(Capsule().fill(color))
@@ -128,7 +128,7 @@ public struct MetricGroup<Content: View>: View {
             if let title {
                 Text(title)
                     .font(self.theme.typography.caption1)
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
                     .padding(.horizontal, self.theme.spacing.md)
                     .padding(.bottom, self.theme.spacing.xxs)
                     .accessibilityAddTraits(.isHeader)

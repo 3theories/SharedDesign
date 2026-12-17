@@ -9,7 +9,7 @@ import SwiftUI
 /// ```swift
 /// AppIconView(name: sportType.icon, isSystemIcon: sportType.isSystemIcon)
 ///     .frame(width: 20, height: 20)
-///     .foregroundColor(.blue)
+///     .foregroundStyle(.blue)
 /// ```
 public struct AppIconView: View {
     // MARK: Lifecycle

@@ -38,13 +38,13 @@ public struct SimpleProgressView: View {
             HStack {
                 Text(self.title)
                     .font(.subheadline.weight(.medium))
-                    .foregroundColor(self.theme.colors.textSecondary)
+                    .foregroundStyle(self.theme.colors.textSecondary)
 
                 Spacer()
 
                 if self.progress >= 1.0 {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(.green)
+                        .foregroundStyle(.green)
                         .font(.caption)
                         .accessibilityHidden(true)
                 }
@@ -70,13 +70,13 @@ public struct SimpleProgressView: View {
             HStack {
                 Text(verbatim: "\(Int(self.current)) / \(Int(self.target)) \(self.unit)")
                     .font(.caption.weight(.semibold))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
 
                 Spacer()
 
                 Text(verbatim: "\(self.progressPercentage)%")
                     .font(.caption.weight(.medium))
-                    .foregroundColor(self.color)
+                    .foregroundStyle(self.color)
             }
 
             // Optional insight
@@ -85,12 +85,12 @@ public struct SimpleProgressView: View {
                     Image("tips")
                         .resizable().aspectRatio(contentMode: .fit)
                         .frame(width: 12, height: 12)
-                        .foregroundColor(.yellow)
+                        .foregroundStyle(.yellow)
                         .accessibilityHidden(true)
 
                     Text(insight)
                         .font(.caption)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                 }
                 .padding(6)
                 .background(

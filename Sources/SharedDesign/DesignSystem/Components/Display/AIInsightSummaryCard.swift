@@ -135,7 +135,7 @@ public struct AIInsightSummaryCard: View {
                     comment: "AI insight summary card header label"
                 ))
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundColor(self.theme.colors.textSecondary)
+                .foregroundStyle(self.theme.colors.textSecondary)
 
                 Spacer()
 
@@ -143,7 +143,7 @@ public struct AIInsightSummaryCard: View {
                 AppIconView(name: self.domain.icon, isSystemIcon: self.domain.isSystemIcon)
                     .font(.system(size: 16))
                     .frame(width: 16, height: 16)
-                    .foregroundColor(self.domain.accentColor.opacity(0.7))
+                    .foregroundStyle(self.domain.accentColor.opacity(0.7))
                     .accessibilityHidden(true)
             }
 
@@ -162,7 +162,7 @@ public struct AIInsightSummaryCard: View {
             } else {
                 Text(self.summary)
                     .font(.system(size: 17, weight: .medium, design: .rounded))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                     .lineSpacing(6)
                     .tracking(0.15)

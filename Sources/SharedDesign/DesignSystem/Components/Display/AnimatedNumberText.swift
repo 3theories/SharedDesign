@@ -61,7 +61,7 @@ public struct AnimatedNumberText: View {
     public var body: some View {
         Text(self.formattedValue)
             .font(self.font)
-            .foregroundColor(self.color ?? self.theme.colors.textPrimary)
+            .foregroundStyle(self.color ?? self.theme.colors.textPrimary)
             .contentTransition(.numericText())
             .animation(AnimationConstants.Presets.numberCounter, value: self.animatedValue)
             .onAppear {
@@ -140,7 +140,7 @@ public struct AnimatedCounter: View {
             if let prefix {
                 Text(prefix)
                     .font(self.font)
-                    .foregroundColor(self.color ?? self.theme.colors.textSecondary)
+                    .foregroundStyle(self.color ?? self.theme.colors.textSecondary)
             }
 
             AnimatedNumberText(
@@ -153,7 +153,7 @@ public struct AnimatedCounter: View {
             if let suffix {
                 Text(suffix)
                     .font(self.font)
-                    .foregroundColor(self.color ?? self.theme.colors.textSecondary)
+                    .foregroundStyle(self.color ?? self.theme.colors.textSecondary)
             }
         }
     }

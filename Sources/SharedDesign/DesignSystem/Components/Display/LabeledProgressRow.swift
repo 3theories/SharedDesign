@@ -56,7 +56,7 @@ public struct LabeledProgressRow: View {
                             .fill(self.iconColor.opacity(0.15))
                             .frame(width: 26, height: 26)
                         AppIconView(name: icon, isSystemIcon: self.isSystemIcon)
-                            .foregroundColor(self.iconColor)
+                            .foregroundStyle(self.iconColor)
                             .font(.system(size: 13, weight: .semibold))
                             .frame(width: 13, height: 13)
                             .accessibilityHidden(true)
@@ -66,11 +66,11 @@ public struct LabeledProgressRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(self.title)
                         .font(self.theme.typography.title3.weight(.semibold))
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
                     if let subtitle, !subtitle.isEmpty {
                         Text(subtitle)
                             .font(self.theme.typography.footnote)
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                     }
                 }
 
@@ -80,12 +80,12 @@ public struct LabeledProgressRow: View {
                     if let status {
                         Text(status.text)
                             .font(self.theme.typography.caption1.weight(.semibold))
-                            .foregroundColor(status.color)
+                            .foregroundStyle(status.color)
                     }
                     if let trailingText {
                         Text(trailingText)
                             .font(self.theme.typography.subheadline.weight(.semibold))
-                            .foregroundColor(self.theme.colors.textSecondary)
+                            .foregroundStyle(self.theme.colors.textSecondary)
                     }
                 }
             }

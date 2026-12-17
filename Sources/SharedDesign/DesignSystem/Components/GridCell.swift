@@ -105,7 +105,7 @@ public struct GridCell: View {
                         AppIconView(name: icon, isSystemIcon: self.isSystemIcon)
                             .font(.system(size: 16, weight: .semibold))
                             .frame(width: 16, height: 16)
-                            .foregroundColor(self.iconColor ?? self.theme.colors.primary)
+                            .foregroundStyle(self.iconColor ?? self.theme.colors.primary)
                     }
                 }
 
@@ -127,7 +127,7 @@ public struct GridCell: View {
             VStack(alignment: .leading, spacing: self.theme.spacing.xxs) {
                 Text(self.title)
                     .font(self.theme.typography.headline)
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true) // Allow text to expand vertically
@@ -135,7 +135,7 @@ public struct GridCell: View {
                 if let subtitle {
                     Text(subtitle)
                         .font(self.theme.typography.caption1)
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                         .lineLimit(1)
                 }
             }
@@ -154,7 +154,7 @@ public struct GridCell: View {
                             Text(stat.value)
                                 .font(self.theme.typography.caption1.weight(.medium))
                         }
-                        .foregroundColor(self.theme.colors.textSecondary)
+                        .foregroundStyle(self.theme.colors.textSecondary)
                     }
                 }
             }

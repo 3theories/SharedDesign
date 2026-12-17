@@ -87,13 +87,13 @@ public struct PerformanceMetricRow: View {
                         AppIconView(name: self.icon, isSystemIcon: self.isSystemIcon)
                             .font(.system(size: 16, weight: .semibold))
                             .frame(width: 16, height: 16)
-                            .foregroundColor(self.iconColor.opacity(0.85))
+                            .foregroundStyle(self.iconColor.opacity(0.85))
                             .accessibilityHidden(true)
                     }
 
                     Text(self.title)
                         .font(.system(size: 15, weight: .medium))
-                        .foregroundColor(self.theme.colors.textPrimary.opacity(0.9))
+                        .foregroundStyle(self.theme.colors.textPrimary.opacity(0.9))
                 }
 
                 Spacer()
@@ -101,7 +101,7 @@ public struct PerformanceMetricRow: View {
                 // Right: Score prominently displayed
                 Text(self.score)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
             }
 
             // Progress bar with status indicator
@@ -139,12 +139,12 @@ public struct PerformanceMetricRow: View {
                     AppIconView(name: self.status.badge.icon, isSystemIcon: self.status.badge.isSystemIcon)
                         .font(.system(size: 12, weight: .medium))
                         .frame(width: 12, height: 12)
-                        .foregroundColor(self.status.color.opacity(0.85))
+                        .foregroundStyle(self.status.color.opacity(0.85))
                         .accessibilityHidden(true)
 
                     Text(self.status.text)
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(self.status.color.opacity(0.85))
+                        .foregroundStyle(self.status.color.opacity(0.85))
                 }
             }
         }

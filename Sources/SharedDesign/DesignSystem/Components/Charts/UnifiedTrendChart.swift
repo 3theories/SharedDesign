@@ -403,13 +403,13 @@ public struct UnifiedTrendChart: View {
                 if let title {
                     Text(title)
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(self.theme.colors.textPrimary)
+                        .foregroundStyle(self.theme.colors.textPrimary)
                 }
 
                 if let subtitle {
                     Text(subtitle)
                         .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(self.theme.colors.textTertiary)
+                        .foregroundStyle(self.theme.colors.textTertiary)
                 }
             }
 
@@ -423,7 +423,7 @@ public struct UnifiedTrendChart: View {
                 Text(self.trend == .increasing ? "Up" : self.trend == .decreasing ? "Down" : "Stable")
                     .font(.system(size: 10, weight: .semibold))
             }
-            .foregroundColor(self.trend.color)
+            .foregroundStyle(self.trend.color)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(
@@ -452,7 +452,7 @@ public struct UnifiedTrendChart: View {
                         if let date = value.as(Date.self) {
                             Text(self.formatAxisDate(date))
                                 .font(.caption2)
-                                .foregroundColor(self.theme.colors.textTertiary)
+                                .foregroundStyle(self.theme.colors.textTertiary)
                         }
                     }
                     AxisGridLine()
@@ -469,7 +469,7 @@ public struct UnifiedTrendChart: View {
                         if let intValue = value.as(Double.self) {
                             Text(self.formatAxisValue(intValue))
                                 .font(.caption2)
-                                .foregroundColor(self.theme.colors.textTertiary)
+                                .foregroundStyle(self.theme.colors.textTertiary)
                         }
                     }
                     AxisGridLine()
@@ -519,11 +519,11 @@ public struct UnifiedTrendChart: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L10n.string("chart.unified_trend.latest", defaultValue: "Latest"))
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(self.theme.colors.textTertiary)
+                    .foregroundStyle(self.theme.colors.textTertiary)
 
                 Text(self.formatValue(self.currentValue))
                     .font(.system(size: 24, weight: .bold, design: .rounded))
-                    .foregroundColor(self.theme.colors.textPrimary)
+                    .foregroundStyle(self.theme.colors.textPrimary)
                     .contentTransition(.numericText())
             }
 
@@ -542,18 +542,18 @@ public struct UnifiedTrendChart: View {
 
                     AppIconView(name: self.trend.icon, isSystemIcon: self.trend.isSystemIcon)
                         .frame(width: 12, height: 12)
-                        .foregroundColor(self.trend.color)
+                        .foregroundStyle(self.trend.color)
                         .accessibilityHidden(true)
                 }
 
                 VStack(alignment: .leading, spacing: 1) {
                     Text(verbatim: "\(self.changeAmount > 0 ? "+" : "")\(self.formatValue(self.changeAmount))")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(self.trend.color)
+                        .foregroundStyle(self.trend.color)
 
                     Text("\(self.changePercent > 0 ? "+" : "")\(self.changePercent, specifier: "%.1f")% vs prev")
                         .font(.system(size: 10, weight: .medium))
-                        .foregroundColor(self.theme.colors.textTertiary)
+                        .foregroundStyle(self.theme.colors.textTertiary)
                 }
             }
 
@@ -566,11 +566,11 @@ public struct UnifiedTrendChart: View {
         VStack(spacing: 2) {
             Text(self.formatValue(point.value))
                 .font(.caption.weight(.bold))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
 
             Text(self.formatCalloutDate(point.date))
                 .font(.caption2)
-                .foregroundColor(.white.opacity(0.9))
+                .foregroundStyle(.white.opacity(0.9))
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
@@ -809,7 +809,7 @@ extension UnifiedTrendChart {
                 VStack(alignment: .leading) {
                     Text("Heart Rate")
                         .font(.caption)
-                        .foregroundColor(.gray)
+                        .foregroundStyle(.gray)
                     UnifiedTrendChart.sparkline(
                         [65, 72, 68, 75, 82, 78, 85],
                         color: .red
@@ -819,7 +819,7 @@ extension UnifiedTrendChart {
                 VStack(alignment: .leading) {
                     Text("Sleep Hours")
                         .font(.caption)
-                        .foregroundColor(.gray)
+                        .foregroundStyle(.gray)
                     UnifiedTrendChart.sparkline(
                         [6.5, 7.2, 6.8, 7.5, 8.2, 7.8, 8.5],
                         color: .purple

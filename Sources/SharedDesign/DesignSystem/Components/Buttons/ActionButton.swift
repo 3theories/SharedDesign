@@ -154,7 +154,7 @@ public struct ActionButton: View {
                             : nil
                     )
             )
-            .foregroundColor(self.style.foregroundColor(theme: self.theme))
+            .foregroundStyle(self.style.foregroundColor(theme: self.theme))
             .opacity(self.isEnabled && !self.isLoading ? 1 : 0.6)
         }
         .buttonStyle(PressScaleButtonStyle(scale: self.reduceMotion ? 1 : 0.97))
