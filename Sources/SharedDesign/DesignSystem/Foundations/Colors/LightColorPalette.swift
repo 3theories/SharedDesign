@@ -11,6 +11,7 @@ public struct LightColorPalette: ColorTokens {
     // MARK: - Brand Colors (Niora Design System v2)
 
     public var primary: Color { ColorPalette.VitalOrange.shade400 }
+    public var primaryFill: Color { ColorPalette.Brand.primaryFill }
     public var secondary: Color { ColorPalette.PulsePurple.shade400 }
     public var tertiary: Color { ColorPalette.DeepWellnessGreen.shade500 }
 

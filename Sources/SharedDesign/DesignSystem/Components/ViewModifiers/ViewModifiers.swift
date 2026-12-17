@@ -186,7 +186,7 @@ struct MaskedContentOverlay: View {
                         .foregroundStyle(self.theme.colors.onPrimary)
                         .padding(.horizontal, self.theme.spacing.lg)
                         .padding(.vertical, self.theme.spacing.sm)
-                        .background(self.theme.colors.primary)
+                        .background(self.theme.colors.primaryFill)
                         .clipShape(Capsule())
                     }
                     .buttonStyle(PlainButtonStyle())

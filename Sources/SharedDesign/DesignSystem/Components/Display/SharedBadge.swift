@@ -75,7 +75,7 @@ public struct SharedBadge: View {
     private var backgroundColor: Color {
         switch self.style {
         case .primary:
-            self.theme.colors.primary
+            self.theme.colors.primaryFill
         case .secondary:
             self.theme.colors.secondary
         case .success:
