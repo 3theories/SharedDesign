@@ -127,7 +127,7 @@ extension EnvironmentValues {
 // MARK: - View Extension
 
 extension View {
-    /// Share one shimmer phase across every shimmer inside this view.
+    /// Share one shimmer phase across every shimmer inside this view. Shimmers that first appear after the group stay still.
     public func shimmerGroup() -> some View {
         modifier(ShimmerGroupModifier())
     }
