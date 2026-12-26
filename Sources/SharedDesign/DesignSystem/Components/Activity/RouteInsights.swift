@@ -3,8 +3,7 @@ import SwiftUI
 
 // MARK: - Shared Formatters
 
-/// Locale-aware elevation formatter (meters, 0 fraction digits).
-/// Shared across `ElevationProfileChart` and `SplitTimeRow`.
+/// Locale-aware elevation formatter (0 fraction digits), in the unit it is given.
 private let sharedElevationFormatter: MeasurementFormatter = {
     let formatter = MeasurementFormatter()
     formatter.unitOptions = .providedUnit
@@ -102,6 +101,31 @@ public enum DistanceUnit: String, CaseIterable {
         case .kilometers: "km"
         case .miles: "mi"
         }
+    }
+
+    // MARK: Internal
+
+    var elevationAxisLabel: String {
+        switch self {
+        case .kilometers:
+            String(
+                localized: "chart.axis.elevation",
+                defaultValue: "Elevation (m)",
+                bundle: .module,
+                comment: "Chart Y axis label for elevation in meters"
+            )
+        case .miles:
+            String(
+                localized: "chart.axis.elevation.feet",
+                defaultValue: "Elevation (ft)",
+                bundle: .module,
+                comment: "Chart Y axis label for elevation in feet"
+            )
+        }
+    }
+
+    func elevation(meters: Double) -> Measurement<UnitLength> {
+        Measurement(value: meters, unit: UnitLength.meters).converted(to: self == .miles ? .feet : .meters)
     }
 }
 
@@ -288,12 +312,7 @@ public struct ElevationProfileChart: View {
                     .foregroundStyle(self.theme.colors.textTertiary)
                 }
                 .chartYAxisLabel {
-                    Text(String(
-                        localized: "chart.axis.elevation",
-                        defaultValue: "Elevation (m)",
-                        bundle: .module,
-                        comment: "Chart Y axis label for elevation in meters"
-                    ))
+                    Text(self.distanceUnit.elevationAxisLabel)
                     .font(self.theme.typography.caption2)
                     .foregroundStyle(self.theme.colors.textTertiary)
                 }
@@ -380,13 +399,13 @@ public struct ElevationProfileChart: View {
             ForEach(self.elevationProfile) { point in
                 AreaMark(
                     x: .value("Distance", self.convertDistance(point.distance)),
-                    y: .value("Elevation", point.altitude)
+                    y: .value("Elevation", self.distanceUnit.elevation(meters: point.altitude).value)
                 )
                 .foregroundStyle(gradient)
 
                 LineMark(
                     x: .value("Distance", self.convertDistance(point.distance)),
-                    y: .value("Elevation", point.altitude)
+                    y: .value("Elevation", self.distanceUnit.elevation(meters: point.altitude).value)
                 )
                 .foregroundStyle(ColorPalette.IntensityZones.zone2)
                 .lineStyle(StrokeStyle(lineWidth: lineWidth, lineCap: .round))
@@ -441,7 +460,7 @@ public struct ElevationProfileChart: View {
     @ViewBuilder
     private func crosshairLabel(for distance: Double) -> some View {
         if let alt = self.altitudeAt(distance: distance) {
-            Text(sharedElevationFormatter.string(from: Measurement(value: alt, unit: UnitLength.meters)))
+            Text(sharedElevationFormatter.string(from: self.distanceUnit.elevation(meters: alt)))
                 .font(.system(size: 10, weight: .bold, design: .rounded))
                 .foregroundStyle(self.theme.colors.textPrimary)
                 .padding(.horizontal, 6)
@@ -577,10 +596,9 @@ public struct SplitTimeRow: View {
                         : self.theme.colors.error
                 )
 
-                Text(sharedElevationFormatter.string(from: Measurement(
-                    value: abs(self.split.elevationChange),
-                    unit: UnitLength.meters
-                )))
+                Text(sharedElevationFormatter.string(
+                    from: self.distanceUnit.elevation(meters: abs(self.split.elevationChange))
+                ))
                 .font(self.theme.typography.caption1.monospacedDigit())
                 .foregroundStyle(self.theme.colors.textSecondary)
             }
